@@ -31,3 +31,33 @@
   --encre-douce: #46465a;
   --ombre: rgba(0, 0, 0, 0.6);
 }
+
+/* Le Serment du Fjord Noir : saga nordique, tons glacés bleu-gris. */
+[data-palette="glace-nord"] {
+  --cuir: #0f171d;
+  --parchemin: #e2ebee;
+  --encre: #1b262d;
+  --or: #8fb3c7;        /* argent glacé plutôt qu'or */
+  --cramoisi: #3f6b7a;   /* givre profond : moments graves plutôt que sang */
+
+  --cuir-clair: #1c2830;
+  --parchemin-fonce: #c9d8dd;
+  --or-clair: #b8d3e0;
+  --encre-douce: #46626d;
+  --ombre: rgba(0, 0, 0, 0.6);
+}
+
+/* Le Vœu du Sable Rouge : croisade, tons sable et cuivre. */
+[data-palette="sable-cuivre"] {
+  --cuir: #201509;
+  --parchemin: #ecdcb8;
+  --encre: #2e2013;
+  --or: #c17a3f;         /* cuivre plutôt qu'or terni */
+  --cramoisi: #8a2e1f;    /* terre cuite / sang du désert */
+
+  --cuir-clair: #2c1d0e;
+  --parchemin-fonce: #ddc294;
+  --or-clair: #e0a065;
+  --encre-douce: #5a4429;
+  --ombre: rgba(0, 0, 0, 0.55);
+}

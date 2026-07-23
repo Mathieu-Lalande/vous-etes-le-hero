@@ -50,3 +50,33 @@ function statutHistoire(idHistoire) {
   if (!sauvegarde) return "non-commence";
   return sauvegarde.termine ? "termine" : "en-cours";
 }
+
+/*
+ * -------------------------------------------------------------------------
+ * Historique des fins découvertes
+ * -------------------------------------------------------------------------
+ * Contrairement à la sauvegarde de progression, cet historique n'est
+ * JAMAIS effacé par "recommencer" : il garde la trace, pour toujours, de
+ * toutes les fins qu'un joueur a un jour atteintes dans une histoire.
+ * C'est ce qui permet d'afficher un codex ("3 fins sur 5 découvertes").
+ */
+
+const PREFIXE_FINS = "valcendre::fins::";
+
+/** Liste des identifiants de fins déjà découvertes pour une histoire. */
+function finsDecouvertes(idHistoire) {
+  try {
+    const brut = window.localStorage.getItem(PREFIXE_FINS + idHistoire);
+    return brut ? JSON.parse(brut) : [];
+  } catch (erreur) {
+    console.warn("Historique des fins illisible pour", idHistoire, erreur);
+    return [];
+  }
+}
+
+/** Ajoute une fin à l'historique si elle n'y est pas déjà. */
+function enregistrerFinDecouverte(idHistoire, finId) {
+  const fins = new Set(finsDecouvertes(idHistoire));
+  fins.add(finId);
+  window.localStorage.setItem(PREFIXE_FINS + idHistoire, JSON.stringify(Array.from(fins)));
+}

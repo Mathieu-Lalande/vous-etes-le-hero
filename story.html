@@ -28,6 +28,7 @@
   <div id="feuillet">
     <div class="barre-lecture">
       <a class="bouton discret" href="index.html">← Retour à la bibliothèque</a>
+      <button id="bouton-codex" class="bouton discret" type="button">Codex des fins</button>
       <button id="bouton-recommencer" class="bouton danger" type="button">Recommencer cette histoire</button>
     </div>
 
@@ -43,11 +44,24 @@
 
       <div id="zone-fin" hidden></div>
     </article>
+
+    <div id="zone-partage" class="zone-partage" hidden></div>
   </div>
 </main>
 
+<!-- Fenêtre modale : codex des fins déjà découvertes -->
+<div id="codex-fenetre" class="fenetre-modale" hidden>
+  <div class="modale-carte">
+    <button id="codex-fermer" class="bouton discret modale-fermer" type="button" aria-label="Fermer">✕</button>
+    <h2 class="modale-titre">Codex des fins</h2>
+    <div id="codex-contenu"></div>
+  </div>
+</div>
+
 <script src="js/storage.js"></script>
 <script src="js/engine.js"></script>
+<script src="js/codex.js"></script>
+<script src="js/partage.js"></script>
 <script src="js/reader.js"></script>
 </body>
 </html>

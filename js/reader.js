@@ -81,12 +81,19 @@ async function initialiserLecture() {
   });
 
   moteur.initialiser();
+  initialiserCodex(histoire, idHistoire);
+
+  const zonePartage = document.getElementById("zone-partage");
 
   document.getElementById("bouton-recommencer").addEventListener("click", () => {
     const confirmation = window.confirm(
       "Recommencer effacera votre progression dans cette histoire uniquement. Continuer ?"
     );
-    if (confirmation) moteur.recommencer();
+    if (confirmation) {
+      moteur.recommencer();
+      zonePartage.hidden = true;
+      zonePartage.innerHTML = "";
+    }
   });
 }
 

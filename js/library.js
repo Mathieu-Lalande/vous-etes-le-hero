@@ -30,8 +30,15 @@ async function chargerHistoires() {
   return histoires;
 }
 
+/** Nombre total de fins que compte une histoire (nœuds avec un champ "fin"). */
+function nombreFinsHistoire(histoire) {
+  return Object.values(histoire.noeuds).filter((noeud) => noeud.fin).length;
+}
+
 function creerCarteLivre(histoire) {
   const statut = statutHistoire(histoire.id);
+  const totalFins = nombreFinsHistoire(histoire);
+  const finsTrouvees = finsDecouvertes(histoire.id).length;
 
   const lien = document.createElement("a");
   lien.className = "livre";
@@ -46,7 +53,10 @@ function creerCarteLivre(histoire) {
     <span class="fermoir"></span>
     <span class="titre-livre">${histoire.titre}</span>
     <span class="accroche">${histoire.accroche}</span>
-    <span class="statut ${statut}">${LIBELLES_STATUT[statut]}</span>
+    <span class="ligne-carte">
+      <span class="statut ${statut}">${LIBELLES_STATUT[statut]}</span>
+      ${finsTrouvees > 0 ? `<span class="badge-fins">🕮 ${finsTrouvees}/${totalFins} fins</span>` : ""}
+    </span>
   `;
 
   return lien;

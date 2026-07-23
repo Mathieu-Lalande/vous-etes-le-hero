@@ -91,6 +91,13 @@ function creerMoteur(options) {
     const sauvegarde = chargerSauvegarde(idHistoire);
     etat = sauvegarde || nouvelEtat();
     afficherNoeudCourant();
+
+    // Si le joueur revient sur une histoire déjà terminée, on redonne
+    // aussitôt accès à sa carte de résultat (sans quoi elle ne réapparaît
+    // qu'en rejouant jusqu'à la fin).
+    if (etat.termine && etat.finId) {
+      emettreEvenementFin(etat.finId);
+    }
   }
 
   /** Efface la sauvegarde et recommence l'histoire depuis le début. */
@@ -162,10 +169,32 @@ function creerMoteur(options) {
     if (noeud.fin) {
       etat.termine = true;
       etat.finId = idNoeud;
+      enregistrerFinDecouverte(idHistoire, idNoeud);
     }
 
     sauvegarder();
     afficherNoeudCourant();
+
+    if (noeud.fin) {
+      emettreEvenementFin(idNoeud);
+    }
+  }
+
+  /**
+   * Émet un événement générique quand une fin est affichée, pour que
+   * d'autres scripts (ex. la carte de partage) réagissent sans que ce
+   * moteur ait à les connaître.
+   */
+  function emettreEvenementFin(idNoeud) {
+    document.dispatchEvent(new CustomEvent("valcendre:fin", {
+      detail: {
+        idHistoire,
+        histoire,
+        idNoeud,
+        noeud: histoire.noeuds[idNoeud],
+        etat: JSON.parse(JSON.stringify(etat)),
+      },
+    }));
   }
 
   /** Transforme le premier caractère du texte en lettrine (drop cap). */

@@ -1,0 +1,108 @@
+{
+  "id": "voeu-du-sable",
+  "titre": "Le Vœu du Sable Rouge",
+  "accroche": "Deux ans de siège devant Qasr-Aman, et voilà que le seigneur Réginald ordonne l'assaut final « sans quartier ». Vous portez le même serment de miséricorde que lui — mais pas la même idée de ce qu'il vaut encore, à l'aube d'un massacre.",
+  "palette": "sable-cuivre",
+  "noeudDepart": "intro",
+  "stats": [
+    { "id": "foi", "nom": "Foi", "icone": "✚" },
+    { "id": "vaillance", "nom": "Vaillance", "icone": "🗡" }
+  ],
+  "valeursInitiales": { "foi": 0, "vaillance": 0 },
+  "noeuds": {
+
+    "intro": {
+      "texte": "Vous revenez d'une reconnaissance dans les dunes pour retrouver le camp de l'Ordre du Soleil Blanc rongé par deux années de siège devant Qasr-Aman. La peste a gagné les tentes des malades, et le seigneur Réginald, qui a perdu son fils sous ces mêmes remparts l'hiver dernier, vient d'ordonner l'assaut final « sans quartier » pour l'aube prochaine — soldats, marchands et enfants de la cité confondus.\nIl vous reste la nuit pour décider où porter vos pas avant que le soleil ne se lève sur ce que vous redoutez déjà.",
+      "choix": [
+        { "texte": "Passer par l'hôpital de campagne, où veille frère Aymon.", "vers": "hopital_camp", "effets": { "foi": 1 } },
+        { "texte": "Interroger l'émissaire de la cité, gardé prisonnier au camp.", "vers": "envoye_captif", "effets": { "vaillance": 1 } },
+        { "texte": "Se rendre directement sous la tente du seigneur Réginald.", "vers": "tente_reginald", "effets": { "vaillance": 1 } }
+      ]
+    },
+
+    "hopital_camp": {
+      "texte": "Frère Aymon veille sur les fiévreux à la lueur d'une lampe à huile, les mains rougies jusqu'aux coudes. « Deux ans à prier pour la victoire, dit-il sans lever les yeux, et je ne sais plus si je prie encore pour la même cause qu'au premier jour. On raconte qu'une coupe, dans les caves de Qasr-Aman, révèle la vérité à qui boit d'un cœur pur. Je commence à croire que c'est nous qui en aurions le plus besoin. »",
+      "choix": [
+        { "texte": "Prier à ses côtés et accueillir ses doutes comme une part de la foi.", "vers": "convergence_aube", "effets": { "foi": 1 }, "objetObtenu": "Bénédiction de Frère Aymon" },
+        { "texte": "Le rassurer fermement : la cause reste juste, quoi qu'il en coûte.", "vers": "convergence_aube", "effets": { "vaillance": 1 } }
+      ]
+    },
+
+    "envoye_captif": {
+      "texte": "L'émissaire de la cité, une guérisseuse nommée Nadira capturée lors d'une sortie, attend enchaînée sous une tente gardée. « Vos soldats vont tuer des enfants qui n'ont jamais tenu une lame », dit-elle sans détour. « Épargnez-les, et je vous montrerai un passage par lequel les faire sortir avant l'aube — sans que Réginald n'en sache rien avant qu'il ne soit trop tard pour l'empêcher. »",
+      "choix": [
+        { "texte": "Promettre d'intercéder pour elle et écouter ce qu'elle propose.", "vers": "convergence_aube", "effets": { "foi": 1 }, "objetObtenu": "Confidence de Nadira" },
+        { "texte": "Refuser de négocier avec l'ennemi et la laisser sans réponse.", "vers": "convergence_aube", "effets": { "vaillance": 1 } }
+      ]
+    },
+
+    "tente_reginald": {
+      "texte": "Réginald ne lève pas les yeux de la carte de la cité étalée devant lui. « Ne viens pas me parler de miséricorde, chevalier. J'ai enterré mon fils sous ces murs. » Sa main tremble légèrement en désignant les portes de Qasr-Aman. « Demain, ces murs tomberont, et personne ne se souviendra que nous avons hésité. »",
+      "choix": [
+        { "texte": "Lui rappeler le serment de miséricorde envers les innocents que l'Ordre a juré avant lui.", "vers": "convergence_aube", "effets": { "foi": 1 }, "objetObtenu": "Rappel du Serment de l'Ordre" },
+        { "texte": "Se soumettre à son autorité et se préparer à l'assaut sans discuter.", "vers": "convergence_aube", "effets": { "vaillance": 1 } }
+      ]
+    },
+
+    "convergence_aube": {
+      "texte": "L'aube se lève sur des trompettes et des tambours, et les premières échelles heurtent déjà les remparts de Qasr-Aman. Dans le chaos des cris et de la poussière rouge soulevée par les catapultes, une seule question vous reste : que ferez-vous de ce que cette nuit vous a appris, une fois la brèche ouverte ?",
+      "choix": [
+        { "texte": "Mener l'assaut en première ligne, épée haute, comme on vous l'a ordonné.", "vers": "assaut_frontal" },
+        { "texte": "Utiliser le passage indiqué par Nadira pour mettre les civils à l'abri avant que les troupes n'atteignent les quartiers habités.", "vers": "sauvetage_civils", "condition": { "objetRequis": "Confidence de Nadira" } },
+        { "texte": "Invoquer publiquement le serment de miséricorde de l'Ordre pour arrêter le massacre avant qu'il ne commence.", "vers": "arret_massacre", "condition": { "objetRequis": "Rappel du Serment de l'Ordre" } },
+        { "texte": "Invoquer ce même serment sans l'avoir formellement rappelé à Réginald, en espérant que votre foi suffise à convaincre les troupes.", "vers": "arret_massacre", "condition": { "statMin": { "foi": 4 } } },
+        { "texte": "Refuser de prendre part à ce qui va suivre et déserter le camp cette nuit-là.", "vers": "fin_desertion" }
+      ]
+    },
+
+    "assaut_frontal": {
+      "texte": "Vous vous jetez dans la brèche avec les premières lignes, la poussière rouge de Qasr-Aman collant à votre cotte de mailles trempée de sueur. Ce moment ne laisse plus place au doute ni à la négociation : seule votre vaillance, éprouvée depuis votre retour au camp, décidera de ce qu'il adviendra de vous dans ce chaos.",
+      "resolutionAuto": {
+        "stat": "vaillance",
+        "seuil": 4,
+        "siReussite": "fin_victoire_amere",
+        "siEchec": "fin_mort_au_combat"
+      }
+    },
+
+    "sauvetage_civils": {
+      "texte": "Vous vous glissez jusqu'à la tente de Nadira encore avant l'aube complète et suivez ses indications jusqu'à une poterne dissimulée sous un ancien réservoir. Pendant que les trompettes couvrent le bruit de vos pas, vous guidez des dizaines de familles hors des murs, vers les dunes, loin du fracas qui commence déjà à monter derrière vous.",
+      "choix": [
+        { "texte": "Rester jusqu'au dernier civil évacué, quoi qu'il vous en coûte ensuite.", "vers": "fin_civils_sauves" }
+      ]
+    },
+
+    "arret_massacre": {
+      "texte": "Vous montez sur un chariot renversé et criez le serment de miséricorde de l'Ordre assez fort pour couvrir les trompettes elles-mêmes — celui que chaque chevalier a prêté avant de revêtir sa croix. Certains soldats hésitent, lame en l'air ; d'autres, déjà lancés dans la brèche, s'arrêtent net en entendant les mots qu'ils ont eux-mêmes jurés un jour.",
+      "choix": [
+        { "texte": "Tenir bon face à Réginald, qui accourt déjà pour vous faire taire.", "vers": "fin_serment_tenu" }
+      ]
+    },
+
+    "fin_victoire_amere": {
+      "texte": "Qasr-Aman tombe avant midi, et vous survivez à la brèche couvert d'une poussière rouge que rien, désormais, ne semble pouvoir laver. On chantera cette victoire dans les cours d'Occident ; vous, vous n'entendrez surtout, pour le reste de vos jours, que le silence des rues que vous avez traversées ce matin-là.",
+      "fin": { "type": "Victoire amère", "titre": "La Poussière Rouge", "symbole": "🗡" }
+    },
+
+    "fin_mort_au_combat": {
+      "texte": "Une lame vous atteint alors que vous franchissez la brèche, et le fracas de la bataille s'éloigne aussi vite qu'il vous avait englouti. On retrouvera votre corps près des remparts, votre croix encore serrée dans un poing, et l'on ne saura jamais si vous seriez, cette nuit-là, resté fidèle au serment ou à l'ordre de Réginald.",
+      "fin": { "type": "Sacrifice", "titre": "La Brèche Silencieuse", "symbole": "✚" }
+    },
+
+    "fin_civils_sauves": {
+      "texte": "Quand la ville tombe, elle tombe à moitié vide : des dizaines de familles marchent déjà vers un horizon de dunes, hors de portée des épées. Réginald ne saura jamais que sa victoire a un goût plus incomplet qu'il ne le croit. On ne gravera votre nom sur aucun monument pour cela — mais quelque part dans le désert, des enfants grandiront pour raconter qu'un chevalier de la croix a un jour choisi de les sauver plutôt que de vaincre.",
+      "fin": { "type": "Fin spéciale", "titre": "Le Passage des Dunes", "symbole": "⚜" }
+    },
+
+    "fin_serment_tenu": {
+      "texte": "Réginald vous fait face, l'épée à demi tirée, mais les soldats autour de vous ont déjà baissé les leurs, un à un, honteux de ce qu'ils s'apprêtaient à faire. « Tu me coûteras cher, chevalier », gronde-t-il — mais il n'ordonne pas qu'on vous fasse taire. Qasr-Aman capitule dans l'heure, ses habitants épargnés, et l'on jugera longtemps si vous avez trahi votre seigneur ou sauvé l'âme de tout un ordre.",
+      "fin": { "type": "Victoire par la foi", "titre": "Le Serment au-dessus de l'Ordre", "symbole": "✚" }
+    },
+
+    "fin_desertion": {
+      "texte": "Vous quittez le camp avant même que les trompettes ne sonnent, votre croix laissée pliée sur votre paillasse. Derrière vous, le ciel rougeoie bien après le lever du soleil, et vous ne saurez jamais si c'est la poussière du désert ou autre chose qui colore ainsi l'horizon de Qasr-Aman. Vous marcherez longtemps avant de trouver un endroit où l'on ne vous demande pas ce que vous avez fui.",
+      "fin": { "type": "Fin ambiguë", "titre": "Le Chevalier sans Croix", "symbole": "☠" }
+    }
+
+  }
+}

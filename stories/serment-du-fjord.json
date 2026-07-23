@@ -1,0 +1,143 @@
+{
+  "id": "serment-du-fjord",
+  "titre": "Le Serment du Fjord Noir",
+  "accroche": "L'été n'est plus qu'un souvenir à Bjornvik : depuis qu'on a profané le tertre du vieux chef Ketill Bras-de-Fer, le fjord ne dégèle plus, et les récoltes meurent sous la glace. Il vous revient de trancher — par le fer, par la ruse, ou par le respect dû aux morts.",
+  "palette": "glace-nord",
+  "noeudDepart": "intro",
+  "stats": [
+    { "id": "force", "nom": "Force", "icone": "🪓" },
+    { "id": "sagesse", "nom": "Sagesse", "icone": "❄" }
+  ],
+  "valeursInitiales": { "force": 0, "sagesse": 0 },
+  "noeuds": {
+
+    "intro": {
+      "texte": "Vous rentrez de la saison des raids pour trouver Bjornvik prisonnière d'un hiver qui ne devrait pas exister : en plein cœur de l'été, le fjord reste gelé d'un bord à l'autre, et les champs d'orge se couvrent de givre noir. Les anciens n'ont qu'un nom à la bouche : celui de Ketill Bras-de-Fer, le vieux chef dont le tertre funéraire a été ouvert par des pilleurs, voilà trois lunes. Depuis, plus rien ne pousse, et plus personne ne dort sans entendre des pas lourds sur la glace.\nTrois chemins s'offrent à vous avant que la faim ne prenne le dessus sur le village.",
+      "choix": [
+        { "texte": "Se rendre directement au tertre profané, sur les hauteurs.", "vers": "tertre_profane", "effets": { "force": 1 } },
+        { "texte": "Consulter la völva, la voyante aveugle qui vit à l'écart du village.", "vers": "hutte_volva", "effets": { "sagesse": 1 } },
+        { "texte": "Rassembler les guerriers encore valides pour préparer la suite.", "vers": "rassemblement_guerriers", "effets": { "force": 1 } }
+      ]
+    },
+
+    "tertre_profane": {
+      "texte": "Le tertre de Ketill s'ouvre comme une plaie dans la colline, la pierre de faîte brisée en deux. À l'intérieur, parmi les ossements dérangés, gît un pilleur mort de froid malgré la mi-été, le visage figé dans une terreur qu'aucune lame n'explique. Il serre encore contre lui un sac de cuir dont dépasse un éclat d'argent.",
+      "choix": [
+        { "texte": "Fouiller prudemment le sac et le tertre pour comprendre ce qui a été volé.", "vers": "fouiller_tertre", "effets": { "sagesse": 1 }, "objetObtenu": "Amulette du Sommeil" },
+        { "texte": "Ne pas s'attarder parmi les morts et foncer vers le fjord gelé.", "vers": "fjord_gele", "effets": { "force": 1 } }
+      ]
+    },
+
+    "fouiller_tertre": {
+      "texte": "Dans le sac du pilleur, vous trouvez l'amulette de Ketill lui-même : un disque d'argent gravé de runes de sommeil, arraché à sa dépouille. Vous comprenez alors pourquoi le chef ne repose plus en paix — on ne vole pas le sommeil d'un mort sans en payer le prix. L'amulette pulse faiblement contre votre paume, presque tiède au milieu de tout ce froid.",
+      "choix": [
+        { "texte": "Emporter l'amulette et descendre vers le fjord.", "vers": "fjord_gele" }
+      ]
+    },
+
+    "hutte_volva": {
+      "texte": "La völva vit seule dans une hutte à moitié enterrée, ses yeux blancs tournés vers un feu qu'elle ne voit pourtant plus. « Tu portes déjà la question sur ton visage, guerrier », dit-elle avant même que vous n'ayez parlé. « Ketill ne veut pas de sang de plus — il en a trop versé de son vivant. Il veut qu'on lui prouve qu'un vivant peut encore penser avant de frapper. Je peux t'enseigner le rite du duel de sagesse, si tu acceptes de t'asseoir et d'écouter jusqu'au bout. »",
+      "choix": [
+        { "texte": "S'asseoir et apprendre patiemment le rite du duel de sagesse.", "vers": "accepter_rite", "effets": { "sagesse": 1 }, "objetObtenu": "Rite du Duel de Sagesse" },
+        { "texte": "Remercier brièvement la völva et repartir armé de votre seul courage.", "vers": "refuser_paroles", "effets": { "force": 1 } }
+      ]
+    },
+
+    "accepter_rite": {
+      "texte": "La völva vous enseigne les formules anciennes, les énigmes que les chefs se posaient jadis pour trancher un différend sans effusion de sang. « Un mort qui fut sage de son vivant le reste dans la tombe », murmure-t-elle en refermant vos doigts sur un galet gravé. « Sers-toi de ceci pour montrer que tu as compris, et non pour vaincre. »",
+      "choix": [
+        { "texte": "Redescendre vers le fjord, le rite gravé en mémoire.", "vers": "fjord_gele" }
+      ]
+    },
+
+    "refuser_paroles": {
+      "texte": "« Les mots ne réchauffent pas un champ gelé », tranchez-vous, et vous quittez la hutte sans plus attendre. La völva ne vous retient pas ; elle se contente de secouer lentement la tête, comme si elle avait déjà vu cent guerriers faire le même choix — et pas tous en revenir.",
+      "choix": [
+        { "texte": "Marcher droit vers le fjord gelé.", "vers": "fjord_gele" }
+      ]
+    },
+
+    "rassemblement_guerriers": {
+      "texte": "Une poignée de guerriers encore assez vaillants répond à votre appel devant la longue maison. Le forgeron du village propose de tremper vos lames dans l'eau du puits sacré, celle que l'on n'utilise que pour les serments les plus lourds. « Si tu comptes affronter un mort, dit-il, autant que ton fer se souvienne, lui aussi, de ce qu'il doit aux anciens. »",
+      "choix": [
+        { "texte": "Accepter et faire tremper votre arme dans l'eau du serment.", "vers": "forger_lame", "effets": { "force": 1 }, "objetObtenu": "Lame Bénie" },
+        { "texte": "Envoyer les guerriers protéger le village et partir seul affronter le mal à sa source.", "vers": "envoyer_guerriers_seul", "effets": { "sagesse": 1 } }
+      ]
+    },
+
+    "forger_lame": {
+      "texte": "L'eau du puits sacré fume au contact de l'acier chaud, et votre lame en ressort plus sombre, comme tannée par quelque chose de plus vieux que le feu. Les guerriers vous escortent jusqu'aux abords du fjord avant de se poster en retrait, prêts à intervenir si les choses tournaient mal.",
+      "choix": [
+        { "texte": "Avancer seul sur la glace, votre lame bénie au poing.", "vers": "fjord_gele" }
+      ]
+    },
+
+    "envoyer_guerriers_seul": {
+      "texte": "Vous renvoyez les guerriers monter la garde autour de la longue maison, refusant de risquer d'autres vies que la vôtre sur une glace aussi incertaine. Le silence qui suit votre départ solitaire n'a rien de rassurant, mais il a au moins le mérite d'être honnête : ce qui vous attend au fjord ne concerne que vous et Ketill.",
+      "choix": [
+        { "texte": "Marcher seul jusqu'au bord du fjord gelé.", "vers": "fjord_gele" }
+      ]
+    },
+
+    "fjord_gele": {
+      "texte": "La glace du fjord craque sous vos bottes sans jamais céder, comme si elle refusait autant de vous laisser passer que de vous laisser fuir. Au centre, une silhouette massive se redresse lentement dans un froissement de givre et de vieux cuir gelé : Ketill Bras-de-Fer, mort depuis trois générations, debout comme au premier jour de son règne. Ses yeux sont deux braises bleues dans un visage de glace.\n« Rendez-moi ce qui m'a été pris, gronde-t-il, ou montrez-moi que je n'ai pas régné sur des lâches ni sur des sots. »",
+      "choix": [
+        { "texte": "L'affronter en combat frontal, l'arme haute.", "vers": "combat_direct" },
+        { "texte": "Lui rendre l'amulette du sommeil volée dans son tertre.", "vers": "apaisement", "condition": { "objetRequis": "Amulette du Sommeil" } },
+        { "texte": "Le défier dans un duel de sagesse, énigme contre énigme.", "vers": "duel_sagesse", "condition": { "objetRequis": "Rite du Duel de Sagesse" } },
+        { "texte": "Le défier dans un duel de sagesse, en improvisant sans rite appris.", "vers": "duel_sagesse", "condition": { "statMin": { "sagesse": 4 } } },
+        { "texte": "Reculer et fuir vers le village, abandonnant le fjord à son sort.", "vers": "fin_fuite" }
+      ]
+    },
+
+    "combat_direct": {
+      "texte": "Vous chargez sur la glace craquante, votre arme rencontrant le fer froid de Ketill dans une gerbe d'étincelles blanches. Ce combat ne laissera aucune place à la ruse : seule votre force, éprouvée depuis votre retour à Bjornvik, décidera de l'issue.",
+      "resolutionAuto": {
+        "stat": "force",
+        "seuil": 4,
+        "siReussite": "fin_victoire",
+        "siEchec": "fin_prix_du_sang"
+      }
+    },
+
+    "apaisement": {
+      "texte": "Vous tendez l'amulette d'argent à bout de bras. Ketill se fige, ses braises bleues vacillant comme une flamme dans le vent. « Ainsi donc, un vivant sait encore rendre ce qui ne lui appartient pas », gronde-t-il, plus bas cette fois. La glace, autour de vous, commence imperceptiblement à craquer d'une manière nouvelle — non plus de froid, mais de dégel.",
+      "choix": [
+        { "texte": "Reposer l'amulette sur sa poitrine de givre, comme on referme une tombe.", "vers": "fin_paix_des_ancetres" }
+      ]
+    },
+
+    "duel_sagesse": {
+      "texte": "« Une énigme, alors », dites-vous, refusant de lever votre arme. Ketill incline sa tête de glace, presque amusé. Vous échangez des questions vieilles comme les fjords eux-mêmes — sur la mort, sur l'honneur, sur ce qui reste d'un homme une fois son nom oublié des vivants. À la dernière question, un silence s'installe, plus profond que le gel lui-même.",
+      "choix": [
+        { "texte": "Attendre la réponse de Ketill sans un mot de plus.", "vers": "fin_sagesse_triomphante" }
+      ]
+    },
+
+    "fin_victoire": {
+      "texte": "Votre lame trouve enfin une faille dans l'armure de givre, et Ketill s'effondre dans un dernier craquement qui résonne jusqu'aux montagnes. La glace du fjord se fend d'un bord à l'autre, libérant une eau si chaude qu'elle fume dans l'air de l'été retrouvé. Bjornvik reverra ses récoltes — mais on murmurera longtemps que vous avez dû abattre un chef pour sauver un village.",
+      "fin": { "type": "Victoire", "titre": "Le Fer contre le Givre", "symbole": "🪓" }
+    },
+
+    "fin_prix_du_sang": {
+      "texte": "Votre coup touche Ketill au moment même où son poing de glace s'abat sur vous. Le chef s'effondre, vaincu — mais vous sentez le froid remonter le long de votre bras plus vite que votre propre sang n'y résiste. On vous portera jusqu'à Bjornvik à temps pour voir l'été revenir, mais pas assez tôt pour que vos doigts ne gardent une trace de givre pour le reste de vos jours.",
+      "fin": { "type": "Victoire amère", "titre": "Une Marque de Givre", "symbole": "❄" }
+    },
+
+    "fin_paix_des_ancetres": {
+      "texte": "Ketill Bras-de-Fer s'incline, une dernière fois, comme un chef salue un égal. « Que Bjornvik se souvienne qu'on ne vole pas le sommeil des morts », dit-il avant de se dissoudre en une poussière de givre emportée par un vent enfin tiède. Le fjord dégèle en une nuit, et l'on raconte, depuis, que le tertre du vieux chef n'a plus jamais été inquiété par personne.",
+      "fin": { "type": "Fin spéciale", "titre": "Le Sommeil Rendu", "symbole": "⚜" }
+    },
+
+    "fin_sagesse_triomphante": {
+      "texte": "« Tu as raison, guerrier : un nom oublié n'est qu'un nom, mais un serment tenu dure plus longtemps que la pierre. » Ketill se redresse une dernière fois, presque fier, avant de se laisser retomber dans la glace qui l'a vu naître à cette seconde vie. Le fjord dégèle lentement, comme à regret, et Bjornvik apprend enfin quelque chose que le fer seul n'aurait jamais pu lui enseigner.",
+      "fin": { "type": "Victoire par la sagesse", "titre": "L'Énigme du Dernier Chef", "symbole": "❄" }
+    },
+
+    "fin_fuite": {
+      "texte": "Vous rebroussez chemin sur la glace craquante, le cœur serré par une honte que le froid ne suffit pas à expliquer. Ketill ne vous poursuit pas — il n'en a pas besoin : l'hiver, lui, continue de gagner du terrain sur Bjornvik, lune après lune, jusqu'à ce que le village entier ne soit plus qu'un souvenir sous la glace.",
+      "fin": { "type": "Défaite", "titre": "L'Hiver Sans Fin", "symbole": "☠" }
+    }
+
+  }
+}
