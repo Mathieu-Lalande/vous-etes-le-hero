@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Val-Cendre — bibliothèque des récits</title>
+<meta name="description" content="Val-Cendre : une collection de récits interactifs où vous êtes le héros.">
+
+<!-- Polices Google Fonts (aucun fichier téléchargé) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/palettes.css">
+</head>
+<body>
+
+<div class="lueur-bougie" aria-hidden="true"></div>
+
+<main class="page">
+  <header class="entete-site">
+    <h1 class="nom-site">Val-Cendre</h1>
+    <div class="trait-orne"></div>
+    <p class="sous-titre">Récits où vous êtes le héros</p>
+  </header>
+
+  <section id="bibliotheque" class="bibliotheque" aria-label="Liste des histoires disponibles">
+    <p class="message-chargement">Ouverture de la bibliothèque…</p>
+  </section>
+
+  <footer class="pied-page">
+    Chaque récit sauvegarde votre progression sur cet appareil.
+  </footer>
+</main>
+
+<script src="js/storage.js"></script>
+<script src="js/library.js"></script>
+</body>
+</html>

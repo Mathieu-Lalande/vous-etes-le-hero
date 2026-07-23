@@ -1,0 +1,32 @@
+/* =========================================================================
+   VAL-CENDRE — variantes de palette par histoire
+   -------------------------------------------------------------------------
+   Chaque histoire garde la même mise en page et la même typographie
+   (voir style.css) mais peut teinter l'ensemble différemment, comme des
+   livres reliés différemment sur la même étagère.
+
+   Pour ajouter une variante : choisir un identifiant (ex. "glace-nord"),
+   l'indiquer dans le champ "palette" du JSON de l'histoire, puis définir
+   ici les variables à redéfinir sur [data-palette="glace-nord"].
+   Toute variable non redéfinie garde sa valeur par défaut (:root).
+   ========================================================================= */
+
+/* Chevalier Cendré : palette par défaut, définie dans :root — pas de
+   redéfinition nécessaire ici. On l'indique quand même pour la clarté. */
+[data-palette="braise-ancienne"] {
+  /* identique à :root */
+}
+
+/* Le Sceau du Traître : intrigue de cour nocturne, tons indigo et argent. */
+[data-palette="cour-nocturne"] {
+  --cuir: #14141c;
+  --parchemin: #e2ded2;
+  --encre: #201f2c;
+  --or: #9fb0c4;       /* argent bruni plutôt qu'or */
+  --cramoisi: #5b3a70;  /* améthyste sombre : secrets et poison */
+
+  --cuir-clair: #1e1e29;
+  --parchemin-fonce: #cfc9b8;
+  --or-clair: #c3d0de;
+  --ombre: rgba(0, 0, 0, 0.6);
+}

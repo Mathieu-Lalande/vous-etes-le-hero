@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Val-Cendre — lecture</title>
+
+<!-- Polices Google Fonts (aucun fichier téléchargé) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/palettes.css">
+</head>
+<body>
+
+<div class="lueur-bougie" aria-hidden="true"></div>
+
+<main class="page">
+  <header class="entete-site">
+    <h1 id="titre-histoire" class="nom-site">Val-Cendre</h1>
+    <div class="trait-orne"></div>
+  </header>
+
+  <p id="erreur-chargement" class="message-erreur" hidden></p>
+
+  <div id="feuillet">
+    <div class="barre-lecture">
+      <a class="bouton discret" href="index.html">← Retour à la bibliothèque</a>
+      <button id="bouton-recommencer" class="bouton danger" type="button">Recommencer cette histoire</button>
+    </div>
+
+    <div id="stats" class="tableau-stats" aria-label="Statistiques du héros"></div>
+    <div id="inventaire" class="inventaire" aria-label="Objets obtenus"></div>
+
+    <article class="feuillet">
+      <div id="texte-recit" class="texte-recit">
+        <p class="message-chargement">Déroulement du parchemin…</p>
+      </div>
+
+      <div id="choix-liste" class="choix-liste"></div>
+
+      <div id="zone-fin" hidden></div>
+    </article>
+  </div>
+</main>
+
+<script src="js/storage.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/reader.js"></script>
+</body>
+</html>

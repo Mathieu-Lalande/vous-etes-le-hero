@@ -1,0 +1,164 @@
+{
+  "id": "sceau-du-traitre",
+  "titre": "Le Sceau du Traître",
+  "accroche": "Dans trois jours, le roi Aldric sera couronné pour la seconde fois. Une lettre scellée circule déjà dans l'ombre des couloirs — et vous seule savez qu'elle existe.",
+  "palette": "cour-nocturne",
+  "noeudDepart": "debut",
+  "stats": [
+    { "id": "ruse", "nom": "Ruse", "icone": "🗝" },
+    { "id": "loyaute", "nom": "Loyauté", "icone": "🛡" }
+  ],
+  "valeursInitiales": { "ruse": 0, "loyaute": 0 },
+  "noeuds": {
+
+    "debut": {
+      "texte": "La Cour de Lisombre s'apprête à fêter le jubilé du roi Aldric, dix ans jour pour jour après qu'il eut échappé de justesse à un premier complot. Vous n'êtes qu'une messagère de rang modeste, mais c'est vous qui, tard ce soir-là, voyez une silhouette encapuchonnée glisser un pli scellé de cire noire à un garde posté devant les appartements royaux.\nAucun message officiel ne circule à cette heure, et ce sceau n'appartient à aucune maison que vous connaissiez. Le couloir est vide ; la silhouette s'éloigne déjà vers l'aile des archives.",
+      "choix": [
+        { "texte": "Suivre la silhouette encapuchonnée sans vous faire remarquer.", "vers": "filature_couloirs", "effets": { "ruse": 1 } },
+        { "texte": "Aller prévenir immédiatement le capitaine des gardes.", "vers": "alerte_capitaine", "effets": { "loyaute": 1 } },
+        { "texte": "Intercepter le garde et exiger de voir ce pli sur-le-champ.", "vers": "interception_risquee", "effets": { "ruse": 1 } }
+      ]
+    },
+
+    "filature_couloirs": {
+      "texte": "Vous vous fondez dans l'ombre des tentures et suivez la silhouette jusqu'à un renfoncement derrière la chapelle, où elle retrouve une deuxième personne — une dame de la cour, dont vous ne distinguez que les bagues aux doigts. Leurs voix sont trop basses pour tout saisir, mais un mot revient trois fois : « régence ».\nLa dame glisse quelque chose dans sa manche avant de s'éloigner vers l'aile où logent les conseillers du roi.",
+      "choix": [
+        { "texte": "Rester cachée pour surprendre davantage de leur conversation.", "vers": "conversation_surprise", "effets": { "ruse": 1 } },
+        { "texte": "Sortir de l'ombre et confronter directement la silhouette encapuchonnée.", "vers": "confrontation_directe", "effets": { "loyaute": 1 } }
+      ]
+    },
+
+    "alerte_capitaine": {
+      "texte": "Le capitaine Ossian vous écoute, le visage fermé. « Un pli de cire noire remis à un garde, dites-vous, et vous n'avez ni nom ni preuve ? La cour grouille de rumeurs à la veille d'un jubilé, messagère. Je ne peux arrêter personne sur la foi d'une silhouette. »\nIl accepte néanmoins de vous laisser mener discrètement votre propre enquête, à condition de tout lui rapporter.",
+      "choix": [
+        { "texte": "Vous rendre aux archives pour chercher des traces de ce sceau noir.", "vers": "salle_des_archives", "effets": { "loyaute": 1 } },
+        { "texte": "Retourner surveiller vous-même le garde qui a reçu le pli.", "vers": "surveillance_garde", "effets": { "ruse": 1 } }
+      ]
+    },
+
+    "interception_risquee": {
+      "texte": "Vous bousculez le garde d'un geste vif et arrachez presque le pli de sa main avant qu'il n'ait eu le temps de le dissimuler. Il vous reconnaît, hésite — vous êtes messagère du roi, après tout — mais sa main se pose sur la garde de son épée.\n« Ce pli n'est pas pour vous », dit-il, la voix tendue.",
+      "choix": [
+        { "texte": "Le convaincre par un mensonge habile : vous agissez sur ordre direct du roi.", "vers": "bluff_reussi", "effets": { "ruse": 1 } },
+        { "texte": "Renoncer et vous excuser, préférant ne pas envenimer la situation.", "vers": "recul_prudent", "effets": { "loyaute": 1 } }
+      ]
+    },
+
+    "conversation_surprise": {
+      "texte": "Vous surprenez assez pour comprendre l'essentiel : la dame et l'homme encapuchonné complotent pour que le roi Aldric, « affaibli par les fêtes et le vin », signe par erreur un acte de régence en faveur de son cousin le duc Osmer, présent à la cour pour le jubilé. Le pli de cire noire n'est qu'un premier jalon d'un plan plus vaste.\nVous notez un détail crucial : ils doivent se retrouver de nouveau « à la troisième cloche », dans la salle des archives.",
+      "choix": [
+        { "texte": "Vous rendre sans attendre à la salle des archives pour trouver des preuves.", "vers": "salle_des_archives", "effets": { "ruse": 1 } }
+      ]
+    },
+
+    "confrontation_directe": {
+      "texte": "« Arrêtez-vous ! » lancez-vous, sortant de l'ombre. La silhouette se fige, puis rabaisse lentement sa capuche : c'est un jeune clerc du duc Osmer, terrifié, qui bafouille qu'il n'a fait que porter un message pour son maître.\nVotre franchise l'a désarmé plus sûrement qu'une filature n'aurait pu le faire ; il vous supplie de ne pas le dénoncer, et vous révèle, en échange de votre silence, que le duc Osmer prépare quelque chose « pour la cérémonie de couronnement ».",
+      "choix": [
+        { "texte": "Le relâcher et courir prévenir le capitaine Ossian de ce que vous savez.", "vers": "alerte_capitaine", "effets": { "loyaute": 1 } }
+      ]
+    },
+
+    "salle_des_archives": {
+      "texte": "Les archives de Lisombre sentent la poussière et la cire fondue. En fouillant les registres récents, vous trouvez un acte de régence à moitié rédigé, portant déjà le sceau du duc Osmer mais laissant en blanc la signature du roi — prêt à être présenté à la signature dans la confusion du jubilé.\nUn bruit de pas approche : quelqu'un revient vers la salle, et vous n'avez que le temps de vous dissimuler ou d'agir.",
+      "choix": [
+        { "texte": "Vous emparer de l'acte de régence avant que quiconque n'entre.", "vers": "acte_derobe", "effets": { "ruse": 1 }, "objetObtenu": "Acte de régence" },
+        { "texte": "Vous cacher pour identifier qui revient dans cette salle.", "vers": "identification_duc", "effets": { "loyaute": 1 } }
+      ]
+    },
+
+    "surveillance_garde": {
+      "texte": "Vous filez le garde qui a reçu le pli jusqu'à un office désert, où il le remet à un intendant du duc Osmer contre une bourse bien remplie. La corruption ne fait aucun doute — mais un garde acheté ne suffit pas à accuser un duc devant toute la cour.\nL'intendant reprend son chemin vers les appartements du duc, le pli toujours en main.",
+      "choix": [
+        { "texte": "Suivre l'intendant jusqu'aux appartements du duc Osmer.", "vers": "identification_duc", "effets": { "ruse": 1 } }
+      ]
+    },
+
+    "bluff_reussi": {
+      "texte": "Le garde hésite, puis cède devant votre assurance et vous tend le pli. À l'intérieur : un message codé, signé d'un sceau que vous ne reconnaissez que trop bien une fois déplié à la lumière — celui du duc Osmer, cousin du roi, arrivé la veille pour le jubilé.\nLe message parle d'un « acte à faire signer avant la troisième cloche du couronnement ».",
+      "choix": [
+        { "texte": "Foncer vers la salle des archives, où doit se trouver cet acte.", "vers": "salle_des_archives", "effets": { "ruse": 1 }, "objetObtenu": "Lettre scellée" }
+      ]
+    },
+
+    "recul_prudent": {
+      "texte": "Vous reculez, mains levées, laissant le garde repartir avec son pli intact. Le soulagement du garde est visible — mais vous n'avez rien appris, sinon qu'une conspiration se referme déjà et que vous venez de perdre un temps précieux à ne rien faire.\nIl vous faut trouver une autre piste, et vite.",
+      "choix": [
+        { "texte": "Vous rendre directement chez le capitaine Ossian pour tout lui rapporter, même sans preuve solide.", "vers": "alerte_capitaine", "effets": { "loyaute": 1 } }
+      ]
+    },
+
+    "acte_derobe": {
+      "texte": "Vous glissez l'acte de régence sous votre cape juste avant qu'un intendant du duc n'entre, l'air affairé, cherchant visiblement ce document. Il repart bredouille, mais vous savez qu'il donnera l'alerte dès qu'il comprendra sa disparition.\nVous tenez à présent une preuve tangible — mais le temps presse plus que jamais avant la cérémonie.",
+      "choix": [
+        { "texte": "Porter directement l'acte dérobé au capitaine Ossian.", "vers": "confrontation_finale" }
+      ]
+    },
+
+    "identification_duc": {
+      "texte": "Dissimulée derrière une tenture, vous reconnaissez sans erreur possible le duc Osmer lui-même, penché sur les registres, achevant de sa main un dernier ajout à l'acte de régence avant de le rouler et de le glisser dans sa manche.\nVous avez désormais la certitude de son identité — mais aucun document en main pour l'accuser publiquement.",
+      "choix": [
+        { "texte": "Courir avertir le capitaine Ossian de ce que vous avez vu, preuve ou non.", "vers": "confrontation_finale", "effets": { "loyaute": 1 } }
+      ]
+    },
+
+    "confrontation_finale": {
+      "texte": "Le jour du couronnement, la grande salle de Lisombre est comble. Le duc Osmer se tient près du trône, prêt à profiter du premier moment d'inattention du roi Aldric pour lui faire signer l'acte de régence dissimulé dans les documents du jour.\nC'est à vous de décider comment agir, devant toute la cour rassemblée.",
+      "choix": [
+        { "texte": "Brandir l'acte de régence dérobé et le dénoncer publiquement devant la cour.", "vers": "denonciation_publique", "condition": { "objetRequis": "Acte de régence" } },
+        { "texte": "Glisser discrètement un avertissement au roi avant qu'il ne signe quoi que ce soit.", "vers": "avertissement_discret", "condition": { "statMin": { "loyaute": 4 } } },
+        { "texte": "Défier vous-même le duc Osmer à voix haute, quitte à l'accuser sans preuve écrite.", "vers": "accusation_sans_preuve" },
+        { "texte": "Vous taire et laisser faire, de peur des conséquences pour vous-même.", "vers": "fin_silence" }
+      ]
+    },
+
+    "denonciation_publique": {
+      "texte": "Vous fendez la foule et déroulez l'acte de régence devant le trône, assez haut pour que chaque courtisan en voie le sceau du duc Osmer. Un silence de plomb tombe sur la salle, puis un murmure grandissant qui n'épargne pas le duc, livide.",
+      "choix": [
+        { "texte": "Laisser le roi et sa cour juger du sort du duc Osmer.", "vers": "fin_justice_publique" }
+      ]
+    },
+
+    "avertissement_discret": {
+      "texte": "Vous vous approchez du roi sous prétexte de lui présenter un pli anodin, et glissez à son oreille l'essentiel de ce que vous savez. Aldric ne cille pas ; des années de cour lui ont appris à ne jamais rien laisser paraître.\nIl retire calmement sa main de la pile de documents qu'on lui présentait.",
+      "choix": [
+        { "texte": "Observer comment le roi choisit de gérer la menace, dans l'ombre plutôt qu'au grand jour.", "vers": "fin_justice_discrete" }
+      ]
+    },
+
+    "accusation_sans_preuve": {
+      "texte": "« Duc Osmer, vous complotez contre votre roi ! » lancez-vous devant toute la cour, sans un seul document à brandir en soutien. Le duc éclate d'un rire froid et se tourne vers l'assemblée, dénonçant l'insolence d'une simple messagère.\nLa résolution dépend maintenant de la confiance que vous avez su bâtir jusqu'ici, à défaut de preuve.",
+      "resolutionAuto": {
+        "stat": "loyaute",
+        "seuil": 5,
+        "siReussite": "fin_credit_de_confiance",
+        "siEchec": "fin_disgrace"
+      }
+    },
+
+    "fin_justice_publique": {
+      "texte": "Le roi Aldric fait arrêter le duc Osmer séance tenante, sous les yeux d'une cour abasourdie mais rassurée de voir la trahison éclater au grand jour plutôt que de couver dans l'ombre. Votre nom, simple messagère la veille, résonne désormais dans tout le palais.\nOn ne vous appellera plus jamais « la messagère » sans y ajouter, avec un respect nouveau, le récit de ce jubilé où vous avez sauvé la couronne devant témoins.",
+      "fin": { "type": "Victoire éclatante", "titre": "La Messagère qui Dénonça un Duc" }
+    },
+
+    "fin_justice_discrete": {
+      "texte": "Le roi Aldric ne fait aucun esclandre : il fait simplement muter le duc Osmer à la lointaine frontière du nord « pour y superviser les garnisons », sans jamais prononcer le mot de trahison en public. La cour ne saura peut-être jamais à quel point elle a frôlé le désastre.\nMais vous, si — et le roi, discrètement, ne l'oubliera pas non plus. Un mot glissé au bon moment, dites-vous, vaut parfois mieux qu'un scandale.",
+      "fin": { "type": "Victoire silencieuse", "titre": "Le Mot Glissé à l'Oreille du Roi" }
+    },
+
+    "fin_credit_de_confiance": {
+      "texte": "Contre toute attente, plusieurs voix s'élèvent dans la cour pour appuyer votre accusation : votre loyauté sans faille, connue de tous depuis des années de service, pèse plus lourd que le rire du duc. Sommé de s'expliquer, Osmer finit par se trahir lui-même en s'emportant.\nVous n'aviez aucune preuve en main — seulement une réputation que vous aviez bâtie, choix après choix, et qui a suffi à faire pencher la cour de votre côté.",
+      "fin": { "type": "Victoire par la confiance", "titre": "Le Poids d'une Réputation" }
+    },
+
+    "fin_disgrace": {
+      "texte": "Sans preuve, votre accusation retombe comme un soufflé mal cuit. Le duc Osmer exige et obtient votre renvoi immédiat de la cour de Lisombre, pour « insolence envers un prince du sang ». Vous quittez le palais sous les rires étouffés des courtisans, sans savoir si le complot que vous aviez pressenti se poursuivra sans vous pour le contrarier.\nQuelque part dans les couloirs que vous ne parcourrez plus, un acte de régence attend peut-être encore sa signature.",
+      "fin": { "type": "Disgrâce", "titre": "L'Insolence d'une Messagère" }
+    },
+
+    "fin_silence": {
+      "texte": "Vous baissez les yeux et laissez la cérémonie suivre son cours, le cœur serré. Quelques semaines plus tard, le roi Aldric se retire soudainement « pour raison de santé », cédant la régence au duc Osmer dans une confusion polie que personne, à la cour, n'ose vraiment questionner.\nVous seule savez ce que ce silence a coûté au royaume — et vous seule devrez vivre avec.",
+      "fin": { "type": "Fin par le silence", "titre": "Ce que Vous n'Avez Pas Dit" }
+    }
+
+  }
+}
