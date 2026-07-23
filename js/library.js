@@ -35,7 +35,11 @@ function creerCarteLivre(histoire) {
 
   const lien = document.createElement("a");
   lien.className = "livre";
-  lien.href = `story.html?id=${encodeURIComponent(histoire.id)}`;
+  // On utilise un fragment (#) plutôt qu'un paramètre (?id=...) : certains
+  // serveurs locaux (ex. "npx serve") redirigent les URL en .html et
+  // suppriment au passage les paramètres de requête, mais préservent
+  // toujours le fragment.
+  lien.href = `story.html#${encodeURIComponent(histoire.id)}`;
   lien.setAttribute("data-palette", histoire.palette || "");
 
   lien.innerHTML = `

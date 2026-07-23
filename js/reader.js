@@ -1,14 +1,20 @@
 /*
  * VAL-CENDRE — page de lecture (story.html)
  * -----------------------------------------------------------------------
- * Récupère l'identifiant de l'histoire dans l'URL (?id=...), charge le
- * JSON correspondant depuis stories/, puis lance le moteur de lecture
- * (voir engine.js) avec les éléments DOM de cette page.
+ * Récupère l'identifiant de l'histoire dans l'URL (via le fragment #...),
+ * charge le JSON correspondant depuis stories/, puis lance le moteur de
+ * lecture (voir engine.js) avec les éléments DOM de cette page.
+ *
+ * On utilise le fragment (#) plutôt qu'un paramètre (?id=...) car certains
+ * serveurs locaux (ex. "npx serve") redirigent les URL en .html vers une
+ * version sans extension et suppriment au passage les paramètres de
+ * requête ; le fragment, lui, n'est jamais envoyé au serveur et survit
+ * toujours à ce genre de redirection.
  */
 
 function idHistoireDepuisUrl() {
-  const parametres = new URLSearchParams(window.location.search);
-  return parametres.get("id");
+  const fragment = window.location.hash.slice(1); // enlève le "#"
+  return fragment ? decodeURIComponent(fragment) : null;
 }
 
 async function chargerHistoire(idHistoire) {
