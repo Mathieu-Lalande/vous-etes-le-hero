@@ -1,9 +1,9 @@
 {
   "id": "chevalier-cendre",
-  "titre": "Le Chevalier Cendré",
-  "accroche": "Le val a brûlé sept jours durant, et rien n'y a survécu qu'une promesse : celle que vous ferez taire la bête qui dort sous la montagne noire.",
+  "titre": "La Complainte du Chevalier Cendré",
+  "accroche": "Trois ans de guerre au loin, et vous revenez enfin à Val-Cendre — pour n'y trouver que cendres et une bannière inconnue flottant sur la colline. Le dragon qui hante ces terres n'est peut-être pas votre véritable ennemi, mais le prix d'un serment brisé retombe toujours sur les mêmes épaules.",
   "palette": "braise-ancienne",
-  "noeudDepart": "debut",
+  "noeudDepart": "intro",
   "stats": [
     { "id": "courage", "nom": "Courage", "icone": "⚔" },
     { "id": "honneur", "nom": "Honneur", "icone": "🕊" }
@@ -11,132 +11,131 @@
   "valeursInitiales": { "courage": 0, "honneur": 0 },
   "noeuds": {
 
-    "debut": {
-      "texte": "Le Val-Cendre ne porte plus son ancien nom pour rien. Sept jours durant, Skarn, la vouivre des cendres, a survolé la vallée en crachant ses braises, et là où poussaient l'orge et la vigne ne reste qu'une plaine de suie grise, encore tiède sous les bottes.\nVous êtes le dernier chevalier debout de la garnison du Val. Les survivants vous regardent depuis le seuil de l'unique grange épargnée, attendant que vous décidiez de la suite. Trois chemins s'offrent à vous avant la nuit.\nLa montagne noire, où Skarn a fait son antre, se dresse au nord, fumante. On raconte aussi qu'un ermite vit reclus dans les brumes du versant est, et qu'il connaîtrait une faiblesse de la bête. Enfin, le village a besoin qu'on le prépare, s'il faut se battre.",
+    "intro": {
+      "texte": "Trois ans de guerre au loin, et vous revenez enfin à Val-Cendre. Mais le village que vous retrouvez n'est plus qu'un squelette noirci — poutres calcinées, puits à sec, silence de cendres. Sur la colline, une bannière inconnue flotte : un dragon d'argent sur fond de nuit. Votre épée pèse soudain plus lourd à votre hanche.",
       "choix": [
-        { "texte": "Gravir sur-le-champ la montagne noire et affronter la vouivre sans détour.", "vers": "montee_cendreuse", "effets": { "courage": 1 } },
-        { "texte": "Chercher l'ermite des brumes, qui connaîtrait le secret de la bête.", "vers": "ermite_des_brumes", "effets": { "honneur": 1 } },
-        { "texte": "Rester d'abord organiser la défense du village.", "vers": "village_en_alerte", "effets": { "honneur": 1 } }
+        { "texte": "Suivre les traces vers la forêt de Kaernost", "vers": "foret", "effets": { "courage": 1 } },
+        { "texte": "Chercher des survivants dans les décombres", "vers": "survivants", "effets": { "honneur": 1 } }
       ]
     },
 
-    "montee_cendreuse": {
-      "texte": "La cendre crisse sous vos pas comme du verre pilé. À mi-pente, vous trouvez un chevalier d'un ordre voisin, la cuisse ouverte par une griffure, à demi enseveli sous un pan de roche noircie. Il porte encore l'écu d'une maison que l'on disait éteinte.\n« Ne perdez pas de temps pour moi, dit-il en serrant les dents. Skarn niche plus haut, dans la faille. Montez, ou fuyez, mais ne restez pas ici. »\nSon regard, pourtant, supplie le contraire de ses mots.",
+    "foret": {
+      "texte": "La forêt de Kaernost avale la lumière. Entre les troncs noueux, des empreintes de griffes, larges comme des roues de chariot, s'enfoncent vers l'est. Un vieil ermite, assis contre une pierre runique, vous observe sans surprise. « Tu portes la colère d'un homme qui n'a rien d'autre à perdre », dit-il. « Je peux te donner une arme… ou une vérité. Une seule des deux. »",
       "choix": [
-        { "texte": "Vous arrêter pour porter secours au chevalier blessé, quoi qu'il vous en coûte.", "vers": "rencontre_chevalier_dechu", "effets": { "honneur": 1 } },
-        { "texte": "Poursuivre l'ascension sans vous retourner.", "vers": "porte_des_cendres", "effets": { "courage": 1 } }
+        { "texte": "Accepter l'arme : l'Épée de Braise", "vers": "ermite_arme", "objetObtenu": "Épée de Braise" },
+        { "texte": "Accepter la vérité sur le dragon", "vers": "ermite_verite", "objetObtenu": "Vérité du Pacte" }
       ]
     },
 
-    "rencontre_chevalier_dechu": {
-      "texte": "Vous liez sa plaie avec un pan de votre surcot et le portez à l'abri d'un surplomb. Il vous regarde faire en silence, puis détache de sa ceinture une écaille grande comme une main, encore chaude, qui semble avoir été arrachée de force.\n« Je l'ai prise à Skarn, voilà trois hivers, avant qu'elle ne me terrasse. Sous la troisième côte, là où les écailles ne repoussent plus : c'est là qu'elle saigne. Portez cette écaille, et vous saurez reconnaître l'endroit exact. »\nIl vous serre le bras une dernière fois avant que vous ne repreniez votre chemin vers la faille.",
+    "survivants": {
+      "texte": "Sous une charpente effondrée, vous trouvez trois villageois recroquevillés — dont la vieille Ysolde, sage-femme de votre enfance. « Ils ne sont pas venus par hasard », murmure-t-elle. « Le seigneur Aldric a rompu un pacte vieux de cent ans. Le dragon n'est que le gardien de ce pacte. Il y a un prix, chevalier. Il y a toujours un prix. »",
       "choix": [
-        { "texte": "Continuer vers la faille, l'écaille serrée contre le cœur.", "vers": "porte_des_cendres", "objetObtenu": "Écaille de braise" }
+        { "texte": "Exiger de savoir où trouver Aldric", "vers": "aldric_direct", "effets": { "honneur": 1 } },
+        { "texte": "Rester protéger les survivants cette nuit", "vers": "protection", "effets": { "honneur": 2 } }
       ]
     },
 
-    "ermite_des_brumes": {
-      "texte": "Le versant est se noie dans une brume tiède qui sent le soufre et la résine. L'ermite vit dans le creux d'un if millénaire, entouré d'osselets et de bougies de suif. Il vous attendait, dit-il, depuis que la première colonne de fumée s'est levée sur le Val.\n« Skarn n'est pas née bête, murmure-t-il. Elle fut jadis gardienne d'un serment, avant qu'on ne le trahisse. Je peux vous enseigner le mot qui l'a liée — mais un secret de cette eau ne se donne pas, il se mérite. »\nIl vous tend une écuelle de tisane amère et attend, sans un mot de plus, que vous montriez ce que vaut votre patience.",
+    "ermite_arme": {
+      "texte": "L'ermite plonge la main dans les braises d'un feu éteint depuis longtemps et en tire une lame incandescente qui ne brûle pas sa peau. « Cette épée ne tranche pas la chair », dit-il, « elle tranche les pactes. Utilise-la avec un cœur clair, ou elle se retournera contre toi. » Vous sentez sa chaleur se répandre dans votre bras comme une promesse — ou un avertissement.",
       "choix": [
-        { "texte": "Boire l'écuelle jusqu'à la lie et accepter humblement sa leçon.", "vers": "benediction_acceptee", "effets": { "honneur": 1 } },
-        { "texte": "Refuser ce jeu et exiger de lui la vérité sans détour.", "vers": "verite_arrachee", "effets": { "courage": 1 } }
+        { "texte": "Continuer vers le repaire du dragon", "vers": "repaire" }
       ]
     },
 
-    "benediction_acceptee": {
-      "texte": "La tisane brûle la gorge et le silence qui suit dure si longtemps que vous croyez l'ermite endormi. Puis il parle, lentement, du serment ancien qui liait un seigneur du Val à un esprit des braises — serment rompu par cupidité, qui a changé la gardienne en fléau.\nIl trace sur votre paume, du bout d'un charbon, un sceau que Skarn reconnaîtra. « Montrez-lui ceci avant de lever l'épée, et peut-être qu'elle vous écoutera. Peu de chevaliers ont eu cette patience. Vous l'avez eue. »\nVous repartez vers la montagne noire, le sceau encore chaud sur la peau.",
+    "ermite_verite": {
+      "texte": "« Le dragon d'argent ne s'est pas invité à Val-Cendre », souffle l'ermite. « Il y fut appelé. Il y a un siècle, vos ancêtres ont juré de nourrir la terre en échange de sa protection. Le seigneur Aldric a rompu ce serment pour s'enrichir. Le monstre que tu traques n'est peut-être pas celui que tu dois abattre. »",
       "choix": [
-        { "texte": "Reprendre la route vers l'antre de Skarn.", "vers": "porte_des_cendres", "objetObtenu": "Bénédiction de l'ermite" }
+        { "texte": "Aller confronter le seigneur Aldric d'abord", "vers": "aldric_direct", "effets": { "honneur": 1 } },
+        { "texte": "Continuer malgré tout vers le dragon", "vers": "repaire" }
       ]
     },
 
-    "verite_arrachee": {
-      "texte": "« Je n'ai pas de temps pour vos énigmes, vieil homme. Parlez, ou je monte affronter la bête sans vos conseils. »\nL'ermite soupire, déçu mais sans surprise. « Vous êtes de ceux qui préfèrent l'épée à la patience. Soit. Sachez seulement que Skarn fut trahie par les hommes du Val, jadis, et que sa rage n'est pas sans raison. Cela ne vous sauvera pas la vie, mais cela vous évitera peut-être de mourir dans l'ignorance. »\nIl vous tourne le dos et rentre sous son if, vous laissant repartir sans bénédiction ni relique — mais résolu.",
+    "protection": {
+      "texte": "Vous passez la nuit sur le seuil brisé, épée nue sur les genoux. Rien ne vient — sinon, à l'aube, un cavalier du seigneur Aldric, venu « constater les dégâts ». Ysolde vous glisse un mot à l'oreille avant qu'il n'approche : « Ce dragon a une faiblesse. Le fer ne suffira pas. Il faut lui rappeler sa parole. »",
       "choix": [
-        { "texte": "Reprendre seul la route vers l'antre de Skarn.", "vers": "porte_des_cendres", "effets": { "courage": 1 } }
+        { "texte": "Suivre le cavalier jusqu'au château d'Aldric", "vers": "aldric_direct" },
+        { "texte": "Partir seul vers la forêt de Kaernost", "vers": "foret" }
       ]
     },
 
-    "village_en_alerte": {
-      "texte": "Vous rassemblez les survivants dans la grange à demi calcinée. Les regards sont creux, mais personne ne fuit tout à fait votre autorité. Le vieux forgeron propose de battre en hâte quelques piques ; la meunière rappelle qu'il reste des grottes de l'ancien temps, sous la colline, où l'on pourrait cacher les enfants et les vieillards.\nLe temps presse : Skarn ne restera pas éternellement sur sa montagne.",
+    "aldric_direct": {
+      "texte": "Le château d'Aldric sent le vin renversé et l'or mal acquis. Le seigneur vous reçoit avec un sourire trop large. « Un dragon protège mes terres, chevalier, pas les vôtres. Ce village n'était qu'un détail dans un traité bien plus vaste. » Sa garde se resserre discrètement autour de vous.",
       "choix": [
-        { "texte": "Armer les villageois valides et former une milice pour vous appuyer.", "vers": "milice_armee", "effets": { "courage": 1 } },
-        { "texte": "Envoyer tout le monde se réfugier dans les grottes et partir affronter la bête seul.", "vers": "depart_seul", "effets": { "honneur": 1 } }
+        { "texte": "Le menacer pour qu'il renonce au pacte", "vers": "menace_aldric", "effets": { "courage": 1 } },
+        { "texte": "Feindre l'allégeance pour gagner sa confiance", "vers": "ruse_aldric", "objetObtenu": "Confiance d'Aldric" }
       ]
     },
 
-    "milice_armee": {
-      "texte": "Une trentaine de villageois vous suivent jusqu'au pied de la montagne noire, armés de piques et de faux réaffûtées. Ils n'atteindront sans doute jamais l'antre de Skarn avec vous, mais leur torches et leurs cris tiendront en respect ce qui pourrait vous prendre à revers.\n« Nous ne sommes pas des chevaliers, dit le forgeron, mais le Val est aussi le nôtre. » Vous les postez en couverture à l'entrée de la faille et poursuivez seul vers les hauteurs.",
+    "menace_aldric": {
+      "texte": "Votre lame quitte le fourreau plus vite que sa garde ne peut réagir. Aldric pâlit, mais son regard reste calculateur. « Tue-moi, et le pacte se brise sans témoin pour le renouveler. Le dragon sera libre. Vraiment libre. » Il vous laisse un instant peser ce choix — un instant de trop.",
       "choix": [
-        { "texte": "Monter vers la faille, la milice du Val en soutien.", "vers": "porte_des_cendres", "objetObtenu": "Milice du Val" }
+        { "texte": "Le tuer malgré l'avertissement", "vers": "fin_tyran", "effets": { "honneur": -2 } },
+        { "texte": "L'épargner et exiger qu'il parte en exil", "vers": "exil_aldric", "effets": { "honneur": 2 } }
       ]
     },
 
-    "depart_seul": {
-      "texte": "Vous guidez vous-même la colonne des villageois jusqu'aux grottes, veillant à ce que nul enfant ne soit oublié dans la confusion. Quand la dernière torche s'enfonce sous la colline, vous êtes seul face à la montagne noire, sans autre allié que votre serment.\nCe silence-là a quelque chose d'apaisant. Vous savez au moins que, quoi qu'il vous arrive, le Val ne mourra pas tout entier avec vous.",
+    "ruse_aldric": {
+      "texte": "Vous inclinez la tête. Aldric, flatté, vous confie ses plans autour d'un vin trop sucré : il compte offrir un nouveau village en tribut au dragon dans la lune montante, pour prolonger le pacte encore un siècle. Un nom se glisse dans la conversation — celui d'un hameau que vous connaissez bien.",
       "choix": [
-        { "texte": "Monter seul vers la faille.", "vers": "porte_des_cendres", "effets": { "honneur": 1 } }
+        { "texte": "Le trahir sur-le-champ", "vers": "menace_aldric", "effets": { "courage": 1 } },
+        { "texte": "Repartir prévenir le hameau menacé, puis affronter le dragon", "vers": "repaire", "effets": { "honneur": 1 } }
       ]
     },
 
-    "porte_des_cendres": {
-      "texte": "La faille s'ouvre enfin devant vous, gorge de basalte noirci d'où monte une chaleur de forge. Au fond, roulée sur un tas d'ossements et d'or fondu, Skarn dort d'un œil, ses écailles luisant comme des braises sous la cendre.\nElle s'éveille avant même que vous n'ayez choisi votre approche, et déplie ses ailes dans un bruit de tonnerre froissé. Il est encore temps de décider comment vous comptez la affronter — ou si, finalement, vous préférez fuir.",
+    "exil_aldric": {
+      "texte": "Aldric part sans un mot, dépouillé de son titre. Mais le pacte, lui, n'est pas dissous — il vous appartient désormais de le clore, ou de le rompre, face au dragon lui-même. La route vers Kaernost s'ouvre devant vous, plus lourde de sens qu'avant.",
       "choix": [
-        { "texte": "L'affronter en combat frontal, l'épée haute.", "vers": "combat_final" },
-        { "texte": "Frapper sous la troisième côte, là où l'écaille de braise vous a montré la faille.", "vers": "ruse_finale", "condition": { "objetRequis": "Écaille de braise" } },
-        { "texte": "Montrer le sceau de l'ermite et tenter de rappeler à Skarn son ancien serment.", "vers": "dialogue_dragon", "condition": { "objetRequis": "Bénédiction de l'ermite" } },
-        { "texte": "Lui parler, à mains nues, en misant tout sur votre honneur plutôt que sur la force.", "vers": "dialogue_dragon", "condition": { "statMin": { "honneur": 4 } } },
-        { "texte": "Reculer et fuir dans les cendres, abandonnant le Val à son sort.", "vers": "fin_defaite" }
+        { "texte": "Marcher vers le repaire du dragon", "vers": "repaire" }
       ]
     },
 
-    "combat_final": {
-      "texte": "L'épée en garde, vous chargez droit vers la vouivre, dans un souffle de braises qui roussit déjà votre surcot. Ce combat ne se gagnera ni par la ruse ni par les mots : seul votre courage, forgé depuis votre départ du village, décidera de l'issue.",
-      "resolutionAuto": {
-        "stat": "courage",
-        "seuil": 4,
-        "siReussite": "fin_victoire_glorieuse",
-        "siEchec": "fin_sacrifice"
-      }
-    },
-
-    "ruse_finale": {
-      "texte": "Vous glissez sous l'aile déployée de Skarn, ignorant la chaleur qui vous brûle les paumes, et enfoncez votre lame exactement là où l'écaille manquante l'avait promis. La vouivre pousse un cri qui fait crouler un pan de la faille — puis s'effondre, vaincue sans que vous n'ayez eu à soutenir un seul assaut de front.\nLe silence qui suit est presque irréel, seulement troublé par le crépitement des dernières braises qui s'éteignent sur ses flancs.",
+    "repaire": {
+      "texte": "Le repaire n'est pas une caverne mais une cathédrale d'os et d'écailles fondues dans la roche. Le dragon d'argent vous y attend déjà, immense, patient — comme s'il savait votre venue depuis toujours. « Chevalier », dit-il d'une voix qui fait vibrer la pierre, « viens-tu briser le pacte, ou le tenir ? »",
       "choix": [
-        { "texte": "Reprendre votre souffle et redescendre vers le Val.", "vers": "fin_ruse_triomphante" }
+        { "texte": "« Je viens le briser. »", "vers": "briser_pacte" },
+        { "texte": "« Je viens le tenir, à ma manière. »", "vers": "tenir_pacte" }
       ]
     },
 
-    "dialogue_dragon": {
-      "texte": "Vous baissez la garde et montrez le sceau tracé sur votre paume — ou simplement vos mains vides, selon ce que votre chemin vous a appris. Skarn s'immobilise, sa gueule à un souffle de votre visage, et pour la première fois depuis sept jours, elle ne crache pas de braise.\n« Un serment rompu, gronde-t-elle dans une voix qui fait vibrer la roche, ne se répare pas par une épée de plus. » Vous comprenez alors que vous n'êtes pas venu pour tuer un monstre, mais pour clore une dette vieille de plusieurs générations.",
+    "briser_pacte": {
+      "texte": "« Alors bats-toi », gronde le dragon, et le monde devient feu et vent. Si vous portez l'Épée de Braise, sa lame répond enfin à son nom — elle ne cherche pas la chair du dragon, mais le lien invisible du serment lui-même.",
       "choix": [
-        { "texte": "Lui proposer, au nom du Val, de renouer ce qui a été brisé.", "vers": "fin_reconciliation" }
+        { "texte": "Frapper le pacte avec l'Épée de Braise", "vers": "fin_liberation", "condition": { "objetRequis": "Épée de Braise" } },
+        { "texte": "Vous battre à mains nues, sans l'épée", "vers": "fin_sacrifice" }
       ]
     },
 
-    "fin_victoire_glorieuse": {
-      "texte": "Votre lame trouve son chemin à travers les défenses de Skarn, et la vouivre s'effondre dans un dernier rugissement qui roule jusqu'au fond de la vallée. Vous redescendez du Val couvert de cendre et de sang, mais vivant, votre épée encore fumante plantée dans le sol comme un nouveau serment.\nOn chantera cette victoire dans le Val-Cendre pour de nombreuses générations : celle du chevalier qui n'a reculé devant rien.",
-      "fin": { "type": "Victoire", "titre": "La Gloire du Val-Cendre" }
+    "tenir_pacte": {
+      "texte": "« Le pacte n'a jamais exigé de sang », dites-vous, « seulement une promesse tenue. » Le dragon incline sa tête massive, presque surpris. « Peu d'hommes proposent de payer une dette qu'ils n'ont pas creusée eux-mêmes. Que m'offres-tu, chevalier, en lieu du village perdu ? »",
+      "choix": [
+        { "texte": "Offrir votre service : devenir le nouveau gardien du pacte", "vers": "fin_gardien" },
+        { "texte": "Offrir la vérité : dénoncer publiquement Aldric et reconstruire", "vers": "fin_reconstruction", "condition": { "statMin": { "honneur": 2 } } }
+      ]
+    },
+
+    "fin_liberation": {
+      "texte": "L'Épée de Braise s'enfonce non dans les écailles mais dans l'air lui-même, et le pacte se déchire comme une toile ancienne. Le dragon pousse un cri qui n'est ni douleur ni rage, mais délivrance — puis s'envole vers des terres sans serment, sans maître, sans chaîne. Val-Cendre reste en ruines, mais libre de toute dette pour la première fois en un siècle. Vous rentrez seul, l'épée éteinte à jamais.",
+      "fin": { "type": "Libération", "titre": "Le Serment Brisé", "symbole": "⚜" }
     },
 
     "fin_sacrifice": {
-      "texte": "Vous frappez Skarn en plein poitrail au moment même où ses griffes vous atteignent. La vouivre s'effondre, morte avant de toucher le sol — mais votre propre souffle se fait déjà court, et vous savez, en vous laissant glisser contre la roche noircie, que vous ne redescendrez pas de cette montagne.\nLes villageois trouveront votre corps au petit matin, l'épée encore plantée dans le cœur de la bête, et jureront de ne jamais oublier ce nom.",
-      "fin": { "type": "Sacrifice", "titre": "Le Dernier Souffle du Chevalier" }
+      "texte": "Sans l'épée, vous n'avez que votre volonté à opposer à une créature plus vieille que le royaume. Le dragon, ému malgré lui par tant d'obstination inutile, épargne votre vie — mais exige en retour que vous portiez, jusqu'à votre dernier souffle, le fardeau du pacte à sa place. On vous appellera désormais le Chevalier Cendré, gardien muet d'une dette que plus personne ne comprend.",
+      "fin": { "type": "Sacrifice", "titre": "Le Prix du Courage", "symbole": "†" }
     },
 
-    "fin_ruse_triomphante": {
-      "texte": "Vous redescendez vers le Val sans une égratignure, l'écaille de braise toujours serrée dans votre poing, comme preuve que la vouivre est bel et bien tombée. Le chevalier déchu, appuyé contre la grange, sourit faiblement en la reconnaissant : sa dette envers vous est payée au centuple.\nOn ne chantera peut-être pas ce combat dans les tavernes, faute d'y avoir vu d'exploit spectaculaire — mais le Val est sauf, et c'est là tout ce qui compte.",
-      "fin": { "type": "Victoire par la ruse", "titre": "La Ruse qui Sauva le Val" }
+    "fin_gardien": {
+      "texte": "Vous posez un genou à terre, non par soumission mais par choix. Le dragon accepte votre service : chaque année, vous veillerez à ce qu'aucun seigneur ne trahisse plus le pacte dans l'ombre. Val-Cendre sera reconstruit sous votre protection directe — un village, une promesse, un gardien. Ce n'est pas la gloire que vous cherchiez en revenant, mais c'est, enfin, une paix méritée.",
+      "fin": { "type": "Devoir accompli", "titre": "Le Nouveau Gardien", "symbole": "⚔" }
     },
 
-    "fin_reconciliation": {
-      "texte": "Au nom du Val, vous renouvelez le serment brisé par vos ancêtres, promettant qu'on n'exploitera plus jamais la garde de Skarn sans rien lui rendre en retour. La vouivre plie lentement l'échine, et pour la première fois depuis sept jours, un souffle d'air frais traverse la faille au lieu d'une haleine de braise.\nSkarn ne quittera plus la montagne noire, mais elle ne la brûlera plus non plus : elle en redevient la gardienne, et le Val-Cendre, dit-on, porte désormais son nom en hommage plutôt qu'en cicatrice.",
-      "fin": { "type": "Fin spéciale", "titre": "Le Pacte des Cendres" }
+    "fin_reconstruction": {
+      "texte": "Vous ramenez la vérité d'Aldric devant les autres seigneurs des Terres de Val-Cendre. Jugé, dépossédé, il disparaît de l'Histoire. Le dragon, satisfait qu'un homme préfère la justice à la vengeance, accepte un nouveau traité : protection contre vérité, chaque génération. Val-Cendre renaît de ses cendres, et votre nom devient, pour la première fois, une légende que l'on raconte sans trembler.",
+      "fin": { "type": "Victoire", "titre": "Le Traité Nouveau", "symbole": "☙" }
     },
 
-    "fin_defaite": {
-      "texte": "Vous rebroussez chemin, le cœur lourd, et redescendez vers un village qui n'a plus la force d'espérer. Sans chevalier pour lui tenir tête, Skarn reprend son vol au-dessus du Val dans les jours qui suivent, et ce qui restait de récoltes et de toits finit par céder à son tour.\nOn ne vous blâmera pas ouvertement — mais dans les regards qui vous croisent encore, quelque chose s'est éteint en même temps que le dernier espoir du Val.",
-      "fin": { "type": "Défaite", "titre": "Le Val Englouti" }
+    "fin_tyran": {
+      "texte": "Aldric s'effondre, et le dragon, libéré de tout serment sans personne pour le renouveler, se retourne contre les terres qu'il protégeait autrefois. Vous prenez sa place par la force — non plus chevalier, mais nouveau tyran d'un royaume de cendres, craint plutôt qu'aimé. Le pacte survit. Vous, en un sens, aussi. Mais Val-Cendre, la vraie, ne reverra jamais son chevalier.",
+      "fin": { "type": "Fin sombre", "titre": "Le Pacte Sans Témoin", "symbole": "☠" }
     }
 
   }

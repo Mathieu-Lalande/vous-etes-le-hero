@@ -226,7 +226,7 @@ function creerMoteur(options) {
 
     const sceau = document.createElement("div");
     sceau.className = "sceau-cire";
-    sceau.textContent = "❧";
+    sceau.textContent = noeud.fin.symbole || "❧";
 
     const type = document.createElement("p");
     type.className = "type-fin";
@@ -242,17 +242,33 @@ function creerMoteur(options) {
     elements.zoneFin.appendChild(enveloppe);
   }
 
-  /** Affiche les boutons de choix disponibles pour le nœud courant. */
+  /**
+   * Affiche les boutons de choix du nœud courant. Un choix dont la
+   * condition n'est pas remplie reste visible mais désactivé, avec un
+   * indice, plutôt que de disparaître : le joueur voit ainsi qu'une voie
+   * existe sans savoir encore comment l'emprunter.
+   */
   function afficherChoix(noeud) {
     elements.choix.innerHTML = "";
-    const choixVisibles = (noeud.choix || []).filter((c) => conditionRemplie(c.condition));
 
-    choixVisibles.forEach((choix) => {
+    (noeud.choix || []).forEach((choix) => {
+      const disponible = conditionRemplie(choix.condition);
+
       const bouton = document.createElement("button");
       bouton.className = "choix-bouton";
       bouton.type = "button";
       bouton.textContent = choix.texte;
-      bouton.addEventListener("click", () => choisir(choix));
+
+      if (disponible) {
+        bouton.addEventListener("click", () => choisir(choix));
+      } else {
+        bouton.disabled = true;
+        const indice = document.createElement("span");
+        indice.className = "choix-indice";
+        indice.textContent = "Il vous manque quelque chose pour choisir cette voie…";
+        bouton.appendChild(indice);
+      }
+
       elements.choix.appendChild(bouton);
     });
   }

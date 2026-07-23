@@ -19,6 +19,7 @@
   --cuir-clair: #2a2118;
   --parchemin-fonce: #d8c69e;
   --or-clair: #d4b06f;
+  --encre-douce: #4a3b2a;
   --ombre: rgba(0, 0, 0, 0.55);
 
   /* --- Typographies --- */
@@ -339,6 +340,27 @@ h1, h2, h3 {
   background: rgba(122, 34, 48, 0.08);
   border-color: var(--cramoisi);
   transform: translateX(3px);
+}
+
+.choix-bouton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.choix-bouton:disabled:hover {
+  background: rgba(44, 33, 24, 0.04);
+  border-color: rgba(44, 33, 24, 0.3);
+  transform: none;
+}
+
+.choix-indice {
+  display: block;
+  font-family: var(--police-lecture);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--encre-douce);
+  margin-top: 0.3rem;
+  margin-left: 1.1rem;
 }
 
 /* =========================================================================
